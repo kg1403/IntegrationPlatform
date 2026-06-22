@@ -1,0 +1,22 @@
+# syntax=docker/dockerfile:1
+FROM mcr.microsoft.com/dotnet/sdk:8.0 AS build
+WORKDIR /src
+
+# Restore (layer-cached on csproj only)
+COPY src/Application/Application.csproj src/Application/
+COPY src/Infrastructure/Infrastructure.csproj src/Infrastructure/
+COPY src/Api/Api.csproj src/Api/
+RUN dotnet restore src/Api/Api.csproj
+
+# Build + publish
+COPY src/ src/
+RUN dotnet publish src/Api/Api.csproj -c Release -o /app --no-restore
+
+FROM mcr.microsoft.com/dotnet/aspnet:8.0 AS runtime
+WORKDIR /app
+COPY --from=build /app .
+ENV ASPNETCORE_URLS=http://+:8080
+ENV ConnectionStrings__Operations="Data Source=/data/operations.db"
+EXPOSE 8080
+VOLUME ["/data"]
+ENTRYPOINT ["dotnet", "Api.dll"]

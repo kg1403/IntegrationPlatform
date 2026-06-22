@@ -1,0 +1,25 @@
+services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile.api
+    ports:
+      - "8080:8080"
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ConnectionStrings__Operations=Data Source=/data/operations.db
+    volumes:
+      - operations-data:/data
+
+  consumer:
+    build:
+      context: .
+      dockerfile: Dockerfile.consumer
+    environment:
+      - API_BASE_URL=http://api:8080
+    depends_on:
+      - api
+    restart: on-failure
+
+volumes:
+  operations-data:

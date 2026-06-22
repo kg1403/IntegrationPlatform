@@ -1,0 +1,11 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Api/Api.csproj" Id="0120b4de-ce93-4bb2-af4a-ea2673163afc" />
+    <Project Path="src/Application/Application.csproj" Id="63a75ea3-825e-4a78-97e8-82f4acf63ac0" />
+    <Project Path="src/Consumer/Consumer.csproj" Id="e0e0e52f-edc8-47a9-99da-4fe997ab15a9" />
+    <Project Path="src/Infrastructure/Infrastructure.csproj" Id="b6d2e54a-4d20-4570-8288-cabd7e9ec04e" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Tests/Tests.csproj" Id="6c405144-2d1a-4463-b161-6ca5c8283c3d" />
+  </Folder>
+</Solution>

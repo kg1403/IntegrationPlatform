@@ -1,0 +1,15 @@
+# syntax=docker/dockerfile:1
+FROM mcr.microsoft.com/dotnet/sdk:8.0 AS build
+WORKDIR /src
+
+COPY src/Consumer/Consumer.csproj src/Consumer/
+RUN dotnet restore src/Consumer/Consumer.csproj
+
+COPY src/Consumer/ src/Consumer/
+RUN dotnet publish src/Consumer/Consumer.csproj -c Release -o /app --no-restore
+
+FROM mcr.microsoft.com/dotnet/runtime:8.0 AS runtime
+WORKDIR /app
+COPY --from=build /app .
+ENV API_BASE_URL="http://api:8080"
+ENTRYPOINT ["dotnet", "Consumer.dll"]
